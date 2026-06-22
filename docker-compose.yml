@@ -1,0 +1,53 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    image: schoolshine-api:prod
+    env_file:
+      - apps/api/.env
+    depends_on:
+      - postgres
+      - chroma
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./apps/api:/app
+      - api-data:/app/data
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    image: schoolshine-web:prod
+    depends_on:
+      - api
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+
+  postgres:
+    image: postgres:16.4-alpine
+    environment:
+      POSTGRES_DB: schoolshine
+      POSTGRES_USER: schoolshine
+      POSTGRES_PASSWORD: schoolshine
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+  chroma:
+    image: chromadb/chroma:0.6.3
+    restart: unless-stopped
+    ports:
+      - "8001:8000"
+    volumes:
+      - chroma-data:/data
+
+volumes:
+  api-data:
+  chroma-data:
+  postgres-data:

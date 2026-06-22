@@ -1,0 +1,16 @@
+.git
+.gitignore
+.next
+.pytest_cache
+.venv
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+node_modules
+apps/web/.next
+apps/web/node_modules
+apps/api/.venv
+apps/api/.pytest_cache
+Dockerfile
+docker-compose.override.yml
